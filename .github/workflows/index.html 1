@@ -1,0 +1,614 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover beautiful handcrafted wooden furniture and home decor at JH Wood Crafts. Explore timeless wooden designs made to elevate your space.">
+    <meta name="keywords" content="JH Wood Crafts, wooden furniture, handcrafted wood products, wooden home decor, wood crafts">
+    <meta name="author" content="JH Wood Crafts">
+    <title>JH Wood Crafts | Beautiful Handmade Wooden Designs</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #29251f;
+            background: #fffdf9;
+            line-height: 1.6;
+        }
+
+        :root {
+            --brown: #795438;
+            --dark: #302319;
+            --cream: #f5eee5;
+            --gold: #c49a60;
+            --white: #ffffff;
+        }
+
+        /* Navigation */
+
+        header {
+            background: var(--white);
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: var(--brown);
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--dark);
+        }
+
+        nav {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        /* Hero Section */
+
+        .hero {
+            min-height: 620px;
+            padding: 100px 8%;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(90deg, rgba(35,24,15,.88), rgba(35,24,15,.35)),
+                url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=85')
+                center/cover no-repeat;
+        }
+
+        .hero-content {
+            max-width: 650px;
+            color: white;
+        }
+
+        .hero-content .tagline {
+            color: #e5bd87;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 700;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 6vw, 68px);
+            line-height: 1.15;
+            margin: 20px 0;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #eee5da;
+            margin-bottom: 30px;
+            max-width: 540px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 30px;
+            background: var(--gold);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--brown);
+            transform: translateY(-3px);
+        }
+
+        /* Common Sections */
+
+        section {
+            padding: 85px 8%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading span {
+            color: var(--gold);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 13px;
+        }
+
+        .section-heading h2 {
+            font-size: 36px;
+            color: var(--dark);
+            margin: 10px 0;
+        }
+
+        .section-heading p {
+            color: #777;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        /* About */
+
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            background: var(--cream);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .about-content h2 {
+            font-size: 38px;
+            line-height: 1.2;
+            margin: 15px 0;
+            color: var(--dark);
+        }
+
+        .about-content p {
+            color: #665c52;
+            margin-bottom: 20px;
+        }
+
+        /* Products */
+
+        .products {
+            background: white;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .product-card {
+            background: #fffdf9;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-info {
+            padding: 22px;
+            text-align: center;
+        }
+
+        .product-info h3 {
+            font-size: 21px;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .product-info p {
+            font-size: 14px;
+            color: #777;
+        }
+
+        /* Why Choose Us */
+
+        .features {
+            background: var(--cream);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .feature {
+            padding: 30px 20px;
+            background: white;
+            border-radius: 8px;
+        }
+
+        .feature .icon {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .feature h3 {
+            color: var(--brown);
+            margin-bottom: 10px;
+        }
+
+        .feature p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* Call to Action */
+
+        .cta {
+            text-align: center;
+            background:
+                linear-gradient(rgba(37,25,15,.85), rgba(37,25,15,.85)),
+                url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=85')
+                center/cover;
+            color: white;
+        }
+
+        .cta h2 {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            color: #eee1d3;
+            margin-bottom: 28px;
+        }
+
+        /* Footer */
+
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 35px 8%;
+            text-align: center;
+        }
+
+        footer h3 {
+            color: #e5bd87;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            color: #d1c5b8;
+            font-size: 14px;
+        }
+
+        footer a {
+            color: #e5bd87;
+            text-decoration: none;
+        }
+
+        .copyright {
+            border-top: 1px solid #574638;
+            margin-top: 22px;
+            padding-top: 18px;
+        }
+
+        /* Responsive Design */
+
+        @media (max-width: 900px) {
+            .product-grid,
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 15px 5%;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav a {
+                font-size: 13px;
+            }
+
+            .hero {
+                min-height: 520px;
+                padding: 75px 6%;
+            }
+
+            section {
+                padding: 60px 6%;
+            }
+
+            .section-heading h2,
+            .about-content h2 {
+                font-size: 29px;
+            }
+
+            .product-grid,
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta h2 {
+                font-size: 30px;
+            }
+
+            .about-image img {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="logo">JH <span>WOOD CRAFTS</span></div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#products">Products</a>
+            <a href="#features">Why Us</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="tagline">Welcome to JH Wood Crafts</span>
+
+            <h1>Bring Natural Beauty Into Your Home</h1>
+
+            <p>
+                Discover the timeless charm of wooden craftsmanship.
+                Explore beautiful wooden designs that bring warmth,
+                elegance, and character to your living space.
+            </p>
+
+            <a href="https://jhwoodcraft.pk/" class="btn">
+                Explore Our Collection
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+
+        <div class="about-image">
+            <img
+                src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=85"
+                alt="Elegant wooden interior design"
+                loading="lazy">
+        </div>
+
+        <div class="about-content">
+            <span>Our Story</span>
+
+            <h2>Crafting Beauty Through Wood</h2>
+
+            <p>
+                At JH Wood Crafts, we appreciate the natural beauty
+                and timeless appeal of wood. Our focus is on beautiful
+                wooden designs that add a unique touch to everyday spaces.
+            </p>
+
+            <p>
+                From elegant home decor to functional wooden pieces,
+                discover designs that celebrate natural textures,
+                creativity, and craftsmanship.
+            </p>
+
+            <a href="https://jhwoodcraft.pk/" class="btn">
+                Discover More
+            </a>
+        </div>
+
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+
+        <div class="section-heading">
+            <span>Our Collection</span>
+            <h2>Explore Our Wooden Creations</h2>
+            <p>
+                Discover beautiful wooden designs that combine
+                natural charm with timeless style.
+            </p>
+        </div>
+
+        <div class="product-grid">
+
+            <div class="product-card">
+                <img
+                    src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&w=800&q=85"
+                    alt="Elegant wooden furniture"
+                    loading="lazy">
+
+                <div class="product-info">
+                    <h3>Wooden Furniture</h3>
+                    <p>
+                        Bring warmth and elegance into your
+                        home with beautiful wooden furniture.
+                    </p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img
+                    src="https://images.unsplash.com/photo-1600210491369-e753d80a41f3?auto=format&fit=crop&w=800&q=85"
+                    alt="Wooden home decor"
+                    loading="lazy">
+
+                <div class="product-info">
+                    <h3>Home Decor</h3>
+                    <p>
+                        Add a natural and stylish touch
+                        to your interior spaces.
+                    </p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img
+                    src="https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=800&q=85"
+                    alt="Wooden interior accessories"
+                    loading="lazy">
+
+                <div class="product-info">
+                    <h3>Wooden Designs</h3>
+                    <p>
+                        Discover unique wooden designs
+                        for everyday living.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <div style="text-align:center; margin-top:40px;">
+            <a href="https://jhwoodcraft.pk/" class="btn">
+                View All Products
+            </a>
+        </div>
+
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="features" id="features">
+
+        <div class="section-heading">
+            <span>Our Values</span>
+            <h2>Why Choose JH Wood Crafts?</h2>
+            <p>
+                We believe great wooden designs make every space
+                feel more welcoming and special.
+            </p>
+        </div>
+
+        <div class="feature-grid">
+
+            <div class="feature">
+                <div class="icon">🌳</div>
+                <h3>Natural Beauty</h3>
+                <p>
+                    Celebrate the warmth, texture, and beauty
+                    of natural wood.
+                </p>
+            </div>
+
+            <div class="feature">
+                <div class="icon">✨</div>
+                <h3>Elegant Designs</h3>
+                <p>
+                    Explore timeless styles that complement
+                    different living spaces.
+                </p>
+            </div>
+
+            <div class="feature">
+                <div class="icon">🪵</div>
+                <h3>Craftsmanship</h3>
+                <p>
+                    Discover the creativity and character
+                    behind wooden designs.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Call To Action -->
+    <section class="cta" id="contact">
+
+        <h2>Give Your Space a Natural Touch</h2>
+
+        <p>
+            Explore the world of beautiful wooden designs
+            with JH Wood Crafts.
+        </p>
+
+        <a href="https://jhwoodcraft.pk/" class="btn">
+            Visit Our Website
+        </a>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+
+        <h3>JH Wood Crafts</h3>
+
+        <p>
+            Bringing natural beauty and timeless wooden designs
+            into your everyday life.
+        </p>
+
+        <p style="margin-top:15px;">
+            <a href="https://jhwoodcraft.pk/">
+                www.jhwoodcraft.pk
+            </a>
+        </p>
+
+        <div class="copyright">
+            <p>
+                &copy; 2026 JH Wood Crafts.
+                All Rights Reserved.
+            </p>
+        </div>
+
+    </footer>
+
+</body>
+</html>
